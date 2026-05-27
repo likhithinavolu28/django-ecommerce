@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>E-Commerce Products</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row g-4">
+
+        {% for i in data %}
+
+        <div class="col-md-4">
+
+            <div class="card shadow-lg border-0 rounded-4 h-100">
+
+                <div class="card-body">
+
+                    <h2 class="card-title text-primary text-center fw-bold mb-4">
+                        {{ i.p_name }}
+                    </h2>
+
+                    <ul class="list-group list-group-flush">
+
+                        <li class="list-group-item">
+                            <strong>Product Type :</strong>
+                            {{ i.p_type }}
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Price :</strong>
+                            ₹{{ i.p_price }}
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Quantity :</strong>
+                            {{ i.p_quantity }}
+                        </li>
+
+                    </ul>
+
+                    <div class="row mt-4">
+
+                        <div class="col-6">
+
+                            <a href="/product/cart/{{i.id}}" class="btn btn-primary w-100">
+                                Add To Cart
+                            </a>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <a href="/product/delete/{{i.id}}" class="btn btn-danger w-100">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+

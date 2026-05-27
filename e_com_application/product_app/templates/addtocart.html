@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart Page</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-body p-5">
+
+                    <h1 class="text-center text-success fw-bold mb-4">
+                        Added To Cart
+                    </h1>
+
+                    <h2 class="text-primary text-center mb-4">
+                        {{data.p_name}}
+                    </h2>
+
+                    <ul class="list-group list-group-flush">
+
+                        <li class="list-group-item fs-5">
+                            <strong>Type :</strong>
+                            {{data.p_type}}
+                        </li>
+
+                        <li class="list-group-item fs-5">
+                            <strong>Price :</strong>
+                            ₹{{data.p_price }}
+                        </li>
+
+                        <li class="list-group-item fs-5">
+                            <strong>Quantity :</strong>
+                            {{data.p_quantity}}
+                        </li>
+
+                    </ul>
+
+                    <div class="row mt-4">
+
+                        <div class="col-6">
+
+                            <a href="/product/viewproducts/" class="btn btn-primary w-100 btn-lg">
+                                Back To Products
+                            </a>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <a href="/product/deletefromcart/{{product.cart_id}}" class="btn btn-danger w-100 btn-lg">
+                                Delete From Cart
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
